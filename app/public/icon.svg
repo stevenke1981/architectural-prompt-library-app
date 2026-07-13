@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="建築 AI 提示詞圖庫">
+  <rect width="512" height="512" fill="#f4f1e9"/>
+  <rect x="38" y="38" width="436" height="436" fill="none" stroke="#272522" stroke-width="12"/>
+  <path d="M96 374V184l160-92 160 92v190M158 374V218h196v156M218 374V272h76v102" fill="none" stroke="#9c4e3c" stroke-width="18"/>
+  <path d="M76 420h360" stroke="#272522" stroke-width="12"/>
+</svg>

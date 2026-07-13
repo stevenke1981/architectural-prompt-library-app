@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Prompt {
+  id             String   @id @default(cuid())
+  code           String   @unique
+  titleZh        String
+  titleEn        String?
+  descriptionZh  String?
+  promptText     String
+  negativePrompt String?
+  categoryId     String
+  parametersJson String   @default("{}")
+  imageUrl       String?
+  imageAlt       String?
+  isPublic       Boolean  @default(false)
+  copyCount      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}

@@ -1,0 +1,26 @@
+architectural-prompt-library-app-kit/
+├─ README.md
+├─ AGENTS.md
+├─ docs/
+│  ├─ plan.md
+│  ├─ spec.md
+│  ├─ design.md
+│  ├─ architecture.md
+│  ├─ data-model.md
+│  ├─ api.md
+│  ├─ todos.md
+│  ├─ test.md
+│  └─ final.md
+├─ app/
+│  ├─ package.json
+│  ├─ tsconfig.json
+│  ├─ .env.example
+│  ├─ prisma/schema.prisma
+│  └─ src/
+│     ├─ app/
+│     ├─ components/
+│     ├─ data/
+│     └─ features/
+├─ scripts/
+│  └─ validate-prompts.mjs
+└─ .github/workflows/ci.yml

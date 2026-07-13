@@ -1,0 +1,147 @@
+[
+  {
+    "id": "p-001",
+    "code": "A-001",
+    "titleZh": "純白極簡集合住宅",
+    "titleEn": "Minimal White Residential Tower",
+    "descriptionZh": "城市街角的純白住宅量體，強調深窗、陽台與柔和日光。",
+    "promptText": "minimalist white residential tower in Taipei, clean geometric volumes, deep recessed balconies, soft daylight, architectural photography, refined concrete facade",
+    "negativePrompt": "distorted windows, illegible text, low resolution, oversaturated",
+    "categoryId": "architecture",
+    "modelIds": [
+      "midjourney"
+    ],
+    "tags": [
+      "極簡",
+      "住宅",
+      "白色",
+      "城市"
+    ],
+    "image": {
+      "url": "/images/prompts/placeholder-01.webp",
+      "alt": "純白極簡集合住宅示意圖",
+      "license": "placeholder"
+    },
+    "parameters": {
+      "aspectRatio": "3:4",
+      "style": "raw",
+      "stylize": 100
+    },
+    "notes": "範例資料，請替換為自有授權圖片。",
+    "isFavorite": false,
+    "isPublic": true,
+    "copyCount": 0,
+    "createdAt": "2026-07-13T00:00:00.000Z",
+    "updatedAt": "2026-07-13T00:00:00.000Z"
+  },
+  {
+    "id": "p-002",
+    "code": "A-002",
+    "titleZh": "清水模靜謐住宅",
+    "titleEn": "Exposed Concrete House",
+    "descriptionZh": "單體清水模住宅，透過窄窗與庭院創造安靜氛圍。",
+    "promptText": "exposed fair-faced concrete apartment building, precise formwork tie holes, narrow openings, misty atmosphere, single maple tree at entrance, cinematic architectural photography",
+    "negativePrompt": "busy facade, neon colors, warped geometry",
+    "categoryId": "architecture",
+    "modelIds": [
+      "midjourney",
+      "stable-diffusion"
+    ],
+    "tags": [
+      "清水模",
+      "混凝土",
+      "住宅",
+      "侘寂"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "style": "raw"
+    },
+    "isFavorite": false,
+    "isPublic": true,
+    "copyCount": 0,
+    "createdAt": "2026-07-13T00:00:00.000Z",
+    "updatedAt": "2026-07-13T00:00:00.000Z"
+  },
+  {
+    "id": "p-003",
+    "code": "A-003",
+    "titleZh": "玻璃帷幕企業總部",
+    "titleEn": "Glass Curtain Wall Headquarters",
+    "descriptionZh": "都會區透明玻璃企業總部，強調垂直鋁框與夜間大廳。",
+    "promptText": "corporate headquarters office tower, unitized glass curtain wall, vertical aluminum fins, double-height transparent lobby, blue hour photography, warm interior lights",
+    "negativePrompt": "cartoon, fantasy, deformed facade, text watermark",
+    "categoryId": "commercial",
+    "modelIds": [
+      "midjourney"
+    ],
+    "tags": [
+      "商辦",
+      "玻璃帷幕",
+      "夜景"
+    ],
+    "parameters": {
+      "aspectRatio": "3:4",
+      "style": "raw",
+      "stylize": 75
+    },
+    "isFavorite": false,
+    "isPublic": true,
+    "copyCount": 0,
+    "createdAt": "2026-07-13T00:00:00.000Z",
+    "updatedAt": "2026-07-13T00:00:00.000Z"
+  },
+  {
+    "id": "p-004",
+    "code": "I-004",
+    "titleZh": "自然採光起居空間",
+    "titleEn": "Daylit Living Space",
+    "descriptionZh": "以木質、石材與柔和自然光塑造寧靜的現代起居空間。",
+    "promptText": "contemporary living room interior, natural oak and limestone, full-height windows, soft morning daylight, restrained furniture, architectural visualization",
+    "negativePrompt": "clutter, saturated colors, fisheye distortion",
+    "categoryId": "interior",
+    "modelIds": ["dalle"],
+    "tags": ["室內", "自然光", "木質"],
+    "parameters": { "aspectRatio": "4:3" },
+    "isFavorite": false,
+    "isPublic": true,
+    "copyCount": 2,
+    "createdAt": "2026-07-13T00:00:00.000Z",
+    "updatedAt": "2026-07-13T00:00:00.000Z"
+  },
+  {
+    "id": "p-005",
+    "code": "L-005",
+    "titleZh": "中庭景觀鳥瞰",
+    "titleEn": "Courtyard Landscape Aerial",
+    "descriptionZh": "低維護植栽與透水鋪面構成的社區中庭。",
+    "promptText": "bird's-eye landscape plan of a residential courtyard, native planting, permeable paving, rain garden, clean architectural illustration",
+    "categoryId": "landscape",
+    "modelIds": ["stable-diffusion"],
+    "tags": ["中庭", "永續", "鳥瞰"],
+    "parameters": { "aspectRatio": "4:3", "seed": 42 },
+    "isFavorite": true,
+    "isPublic": true,
+    "copyCount": 5,
+    "createdAt": "2026-07-13T00:00:00.000Z",
+    "updatedAt": "2026-07-13T00:00:00.000Z"
+  },
+  {
+    "id": "p-006",
+    "code": "D-006",
+    "titleZh": "住宅一樓平面圖",
+    "titleEn": "House Ground Floor Plan",
+    "descriptionZh": "清楚標示空間分區與家具配置的住宅平面圖。",
+    "promptText": "precise architectural floor plan drawing, single family house ground floor, room labels, furniture layout, monochrome technical drafting",
+    "negativePrompt": "perspective view, photorealistic, illegible annotation",
+    "categoryId": "drawing",
+    "modelIds": ["midjourney"],
+    "tags": ["平面圖", "住宅", "技術圖"],
+    "parameters": { "aspectRatio": "4:3", "raw": true },
+    "isFavorite": false,
+    "isPublic": true,
+    "copyCount": 1,
+    "createdAt": "2026-07-13T00:00:00.000Z",
+    "updatedAt": "2026-07-13T00:00:00.000Z"
+  }
+]

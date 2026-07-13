@@ -1,0 +1,10 @@
+.codebase-memory/
+.opencode/
+.codex/evolution/state/
+app/node_modules/
+app/.next/
+app/coverage/
+app/playwright-report/
+app/test-results/
+app/.env
+*.log

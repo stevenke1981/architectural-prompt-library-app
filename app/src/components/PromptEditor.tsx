@@ -4,13 +4,14 @@ import { useEffect, useState, type FormEvent } from "react";
 import { categories, models } from "@/features/prompts/constants";
 import { promptSchema } from "@/features/prompts/schema";
 import type { PromptItem } from "@/features/prompts/types";
+import { generateId } from "@/lib/id";
 import { Modal } from "./Modal";
 
 type Props = { item: PromptItem | null; creating: boolean; onClose: () => void; onSave: (item: PromptItem) => Promise<void> };
 
 function blankItem(): PromptItem {
   const now = new Date().toISOString();
-  return { id: crypto.randomUUID(), code: `U-${Date.now().toString().slice(-4)}`, titleZh: "", promptText: "", categoryId: "architecture", modelIds: ["midjourney"], tags: [], parameters: { aspectRatio: "4:3" }, isFavorite: false, isPublic: false, copyCount: 0, createdAt: now, updatedAt: now };
+  return { id: generateId(), code: `U-${Date.now().toString().slice(-4)}`, titleZh: "", promptText: "", categoryId: "architecture", modelIds: ["midjourney"], tags: [], parameters: { aspectRatio: "4:3" }, isFavorite: false, isPublic: false, copyCount: 0, createdAt: now, updatedAt: now };
 }
 
 export function PromptEditor({ item, creating, onClose, onSave }: Props) {

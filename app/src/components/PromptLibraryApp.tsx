@@ -8,6 +8,7 @@ import { promptRepository } from "@/features/prompts/repository";
 import { renderParameters, renderPrompt } from "@/features/prompts/renderers";
 import { promptExportSchema } from "@/features/prompts/schema";
 import type { ImportPreview, PromptItem, PromptSort } from "@/features/prompts/types";
+import { generateId } from "@/lib/id";
 import { Modal } from "./Modal";
 import { PromptCard } from "./PromptCard";
 import { PromptDetail } from "./PromptDetail";
@@ -114,7 +115,7 @@ export function PromptLibraryApp() {
 
   function duplicate(item: PromptItem) {
     const now = new Date().toISOString();
-    setEditing({ ...structuredClone(item), id: crypto.randomUUID(), code: `${item.code}-COPY`, titleZh: `${item.titleZh}（副本）`, isPublic: false, createdAt: now, updatedAt: now });
+    setEditing({ ...structuredClone(item), id: generateId(), code: `${item.code}-COPY`, titleZh: `${item.titleZh}（副本）`, isPublic: false, createdAt: now, updatedAt: now });
     setSelected(null);
   }
 

@@ -37,17 +37,19 @@ async function withStore<T>(mode: IDBTransactionMode, operation: (store: IDBObje
 export const promptRepository = {
   async initialize(seed: unknown): Promise<PromptItem[]> {
     const current = await this.list();
-    if (current.length) return current;
     const validated = promptListSchema.parse(seed);
+    const currentIds = new Set(current.map((item) => item.id));
+    const missing = validated.filter((item) => !currentIds.has(item.id));
+    if (!missing.length) return current;
     const database = await openDatabase();
     const transaction = database.transaction(STORE_NAME, "readwrite");
-    for (const item of validated) transaction.objectStore(STORE_NAME).put(item);
+    for (const item of missing) transaction.objectStore(STORE_NAME).put(item);
     await new Promise<void>((resolve, reject) => {
       transaction.oncomplete = () => resolve();
       transaction.onerror = () => reject(transaction.error ?? new Error("初始化資料失敗"));
     });
     database.close();
-    return validated;
+    return [...current, ...missing];
   },
   async list(): Promise<PromptItem[]> {
     return promptListSchema.parse(await withStore("readonly", (store) => store.getAll()));

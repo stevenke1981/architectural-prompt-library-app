@@ -4,6 +4,7 @@ test.beforeEach(async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "建築 AI 提示詞圖庫" })).toBeVisible();
+  await expect(page.getByText("v1.0.0 · 100 筆提示詞")).toBeVisible();
 });
 
 test("瀏覽、搜尋並複製提示詞", async ({ page }) => {
@@ -12,6 +13,7 @@ test("瀏覽、搜尋並複製提示詞", async ({ page }) => {
   await page.getByRole("button", { name: "清水模靜謐住宅 Exposed Concrete House 查看詳情" }).click();
   await page.getByRole("button", { name: "複製完整提示詞" }).click();
   await expect(page.getByRole("status").filter({ hasText: "已複製提示詞內容" })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("exposed fair-faced concrete apartment building");
 });
 
 test("收藏可在重新整理後保留", async ({ page }) => {

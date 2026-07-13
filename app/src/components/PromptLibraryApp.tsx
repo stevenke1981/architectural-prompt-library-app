@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import seed from "@/data/prompts.sample.json";
+import { promptSeed } from "@/data/prompts.seed";
 import { categories, models } from "@/features/prompts/constants";
 import { queryPrompts } from "@/features/prompts/query";
 import { promptRepository } from "@/features/prompts/repository";
 import { renderParameters, renderPrompt } from "@/features/prompts/renderers";
 import { promptExportSchema } from "@/features/prompts/schema";
 import type { ImportPreview, PromptItem, PromptSort } from "@/features/prompts/types";
+import { copyTextToClipboard } from "@/lib/clipboard";
 import { generateId } from "@/lib/id";
 import { Modal } from "./Modal";
 import { PromptCard } from "./PromptCard";
@@ -50,7 +51,7 @@ export function PromptLibraryApp() {
 
   async function load() {
     setLoading(true); setError("");
-    try { setItems(await promptRepository.initialize(seed)); }
+    try { setItems(await promptRepository.initialize(promptSeed)); }
     catch (reason) { setError(reason instanceof Error ? reason.message : "無法載入提示詞"); }
     finally { setLoading(false); }
   }
@@ -86,7 +87,7 @@ export function PromptLibraryApp() {
   async function copy(item: PromptItem, mode: "full" | "main" | "parameters" = "full") {
     try {
       const content = mode === "main" ? item.promptText : mode === "parameters" ? renderParameters(item) : renderPrompt(item);
-      await navigator.clipboard.writeText(content);
+      await copyTextToClipboard(content);
       const updated = { ...item, copyCount: item.copyCount + 1, updatedAt: new Date().toISOString() };
       await promptRepository.put(updated);
       setItems((current) => current.map((entry) => entry.id === item.id ? updated : entry));

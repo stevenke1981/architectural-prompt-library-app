@@ -50,6 +50,7 @@ docker run --rm -p 3000:3000 arch-prompt-library
 - [測試計畫](docs/test.md)
 - [測試報告](docs/test-report.md)
 - [使用者操作說明](docs/user-guide.md)
+- [提示詞資料來源與可用性](docs/prompt-sources.md)
 - [開發清單](docs/todos.md)
 
 ## 版本範圍

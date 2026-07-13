@@ -11,7 +11,7 @@ export function renderPrompt(item: PromptItem, modelId = item.modelIds[0] ?? "ge
   const base = variablesResolved(item);
   const { aspectRatio, quality, seed, stylize, raw } = item.parameters;
   if (modelId === "midjourney") {
-    return [base, aspectRatio && `--ar ${aspectRatio}`, quality && `--q ${quality}`, stylize !== undefined && `--s ${stylize}`, seed !== undefined && `--seed ${seed}`, raw && "--style raw"]
+    return [base, aspectRatio && `--ar ${aspectRatio}`, quality && `--q ${quality}`, stylize !== undefined && `--s ${stylize}`, seed !== undefined && `--seed ${seed}`, raw && "--raw"]
       .filter(Boolean).join(" ");
   }
   if (modelId === "stable-diffusion") {

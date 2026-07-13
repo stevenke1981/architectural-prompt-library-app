@@ -20,8 +20,9 @@
 ### P2 — 核心功能
 - [x] Prompt schema 與所有外部資料 Zod 驗證
 - [x] 本地 JSON seed repository
+- [x] 100 筆經 Zod 驗證的建築提示詞與公開來源說明
 - [x] 搜尋、分類／模型篩選、收藏／圖片篩選與排序
-- [x] 提示詞詳情、Clipboard API、收藏、最近瀏覽與使用次數
+- [x] 提示詞詳情、Clipboard API 備援、收藏、最近瀏覽與使用次數
 
 ### P3 — 編輯與資料
 - [x] 新增／編輯表單與 Zod 驗證
@@ -56,7 +57,7 @@
 ## 驗收 Gate
 - [x] lint 通過
 - [x] typecheck 通過
-- [x] 11 個 unit／component test 通過
+- [x] 14 個 unit／component test 通過
 - [x] 8 個 desktop／mobile E2E 通過
 - [x] production build 通過（首屏 JS 125 kB）
 - [x] Lighthouse Accessibility 100（門檻 ≥ 90）

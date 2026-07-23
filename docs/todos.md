@@ -21,6 +21,7 @@
 - [x] Prompt schema 與所有外部資料 Zod 驗證
 - [x] 本地 JSON seed repository
 - [x] 100 筆經 Zod 驗證的建築提示詞與公開來源說明
+- [x] 逐筆補強 100 筆建築提示詞的設計、空間／構造、材質、光線與鏡位描述，並加入 100 張 OpenAI 原創預覽圖
 - [x] 搜尋、分類／模型篩選、收藏／圖片篩選與排序
 - [x] 提示詞詳情、Clipboard API 備援、收藏、最近瀏覽與使用次數
 
@@ -57,8 +58,8 @@
 ## 驗收 Gate
 - [x] lint 通過
 - [x] typecheck 通過
-- [x] 14 個 unit／component test 通過
-- [x] 8 個 desktop／mobile E2E 通過
-- [x] production build 通過（首屏 JS 125 kB）
+- [x] 17 個 unit／component test 通過
+- [x] 14 個 desktop／mobile E2E 通過
+- [x] production build 通過（首屏 JS 153 kB）
 - [x] Lighthouse Accessibility 100（門檻 ≥ 90）
 - [x] 360px 手機畫面無文件級水平溢位

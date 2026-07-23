@@ -1,5 +1,15 @@
 import { z } from "zod";
 
+function isSafeImageUrl(value: string): boolean {
+  if (value.startsWith("data:image/") || value.startsWith("blob:")) return true;
+  if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return false;
+  try {
+    return new URL(value, "https://local.invalid").origin === "https://local.invalid";
+  } catch {
+    return false;
+  }
+}
+
 export const promptSchema = z.object({
   id: z.string().min(1),
   code: z.string().min(1),
@@ -12,7 +22,7 @@ export const promptSchema = z.object({
   modelIds: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),
   image: z.object({
-    url: z.string().min(1).refine((value) => value.startsWith("/") || value.startsWith("data:image/") || value.startsWith("blob:"), "圖片網址必須是本機路徑或安全圖片資料"),
+    url: z.string().min(1).refine(isSafeImageUrl, "圖片網址必須是本機路徑或安全圖片資料"),
     alt: z.string().min(1),
     width: z.number().int().positive().optional(),
     height: z.number().int().positive().optional(),

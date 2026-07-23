@@ -15,10 +15,12 @@ type Props = {
 };
 
 export function PromptDetail({ item, onClose, onCopy, onEdit, onDuplicate, onDelete, onFavorite }: Props) {
+  const hasImage = Boolean(item?.image?.url);
+
   return (
     <Modal title={item?.titleZh ?? "提示詞詳情"} open={Boolean(item)} onClose={onClose} wide>
       {item && <div className="detail">
-        <div className={`detail__preview ${item.image?.url.startsWith("data:image/") ? "has-image" : ""}`} style={item.image?.url.startsWith("data:image/") ? { backgroundImage: `url(${item.image.url})` } : undefined} role="img" aria-label={item.image?.alt ?? `${item.titleZh} 藍圖預覽`}><span>{item.code}</span></div>
+        <div className={`detail__preview ${hasImage ? "has-image" : ""}`} style={hasImage ? { backgroundImage: `url("${item.image?.url}")` } : undefined} role="img" aria-label={item.image?.alt ?? `${item.titleZh} 藍圖預覽`}><span>{item.code}</span></div>
         <div className="detail__content">
           <p className="mono">{item.code} · {item.modelIds.join(" / ")}</p>
           {item.titleEn && <p className="detail__english">{item.titleEn}</p>}

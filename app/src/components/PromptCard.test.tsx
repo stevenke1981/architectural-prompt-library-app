@@ -9,7 +9,10 @@ describe("PromptCard", () => {
   it("顯示必要欄位與圖片替代文字", () => {
     render(<PromptCard item={item} />);
     expect(screen.getByText(item.titleZh)).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: item.image?.alt })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: item.image?.alt })).toHaveClass("has-image");
+    expect(screen.getByRole("img", { name: item.image?.alt })).toHaveStyle({
+      backgroundImage: `url("${item.image?.url}")`,
+    });
   });
   it("觸發複製與收藏", () => {
     const onCopy = vi.fn(); const onFavorite = vi.fn();

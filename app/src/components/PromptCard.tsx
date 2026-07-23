@@ -8,6 +8,8 @@ type Props = {
 };
 
 export function PromptCard({ item, onOpen, onCopy, onFavorite }: Props) {
+  const hasImage = Boolean(item.image?.url);
+
   return (
     <article className="prompt-card">
       <div className="prompt-card__meta">
@@ -24,7 +26,7 @@ export function PromptCard({ item, onOpen, onCopy, onFavorite }: Props) {
       <p className="prompt-card__category">{item.categoryId}</p>
       <p className="prompt-card__prompt">{item.promptText}</p>
 
-      <div className={`prompt-card__image ${item.image?.url.startsWith("data:image/") ? "has-image" : ""}`} style={item.image?.url.startsWith("data:image/") ? { backgroundImage: `url(${item.image.url})` } : undefined} role="img" aria-label={item.image?.alt ?? "尚無預覽圖"}>
+      <div className={`prompt-card__image ${hasImage ? "has-image" : ""}`} style={hasImage ? { backgroundImage: `url("${item.image?.url}")` } : undefined} role="img" aria-label={item.image?.alt ?? "尚無預覽圖"}>
         <span aria-hidden="true">{item.parameters.aspectRatio ?? "4:3"}</span>
       </div>
 

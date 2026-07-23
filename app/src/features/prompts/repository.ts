@@ -3,7 +3,15 @@ import type { ImportPreview, PromptItem } from "./types";
 
 const DB_NAME = "arch-prompt-library";
 const STORE_NAME = "prompts";
-const DB_VERSION = 1;
+const META_STORE_NAME = "metadata";
+const SEED_VERSION_KEY = "seed-version";
+const CURRENT_SEED_VERSION = 2;
+const DB_VERSION = 2;
+
+type SeedVersionRecord = {
+  key: typeof SEED_VERSION_KEY;
+  value: number;
+};
 
 function requestToPromise<T>(request: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -18,6 +26,9 @@ async function openDatabase(): Promise<IDBDatabase> {
     request.onupgradeneeded = () => {
       if (!request.result.objectStoreNames.contains(STORE_NAME)) {
         request.result.createObjectStore(STORE_NAME, { keyPath: "id" });
+      }
+      if (!request.result.objectStoreNames.contains(META_STORE_NAME)) {
+        request.result.createObjectStore(META_STORE_NAME, { keyPath: "key" });
       }
     };
     request.onsuccess = () => resolve(request.result);
@@ -34,14 +45,49 @@ async function withStore<T>(mode: IDBTransactionMode, operation: (store: IDBObje
   }
 }
 
+export function mergeSeedPrompts(current: PromptItem[], seed: PromptItem[]): PromptItem[] {
+  const currentById = new Map(current.map((item) => [item.id, item]));
+  const seedIds = new Set(seed.map((item) => item.id));
+  const migratedSeed = seed.map((item) => {
+    const existing = currentById.get(item.id);
+    if (!existing) return item;
+    return {
+      ...item,
+      isFavorite: existing.isFavorite,
+      copyCount: existing.copyCount,
+      createdAt: existing.createdAt,
+    };
+  });
+  return [...migratedSeed, ...current.filter((item) => !seedIds.has(item.id))];
+}
+
 export const promptRepository = {
   async initialize(seed: unknown): Promise<PromptItem[]> {
     const current = await this.list();
     const validated = promptListSchema.parse(seed);
+    const database = await openDatabase();
+    const versionRecord = await requestToPromise(
+      database.transaction(META_STORE_NAME, "readonly").objectStore(META_STORE_NAME).get(SEED_VERSION_KEY) as IDBRequest<SeedVersionRecord | undefined>,
+    );
+    if (versionRecord?.value !== CURRENT_SEED_VERSION) {
+      const migrated = mergeSeedPrompts(current, validated);
+      const transaction = database.transaction([STORE_NAME, META_STORE_NAME], "readwrite");
+      const promptStore = transaction.objectStore(STORE_NAME);
+      for (const item of migrated) promptStore.put(item);
+      transaction.objectStore(META_STORE_NAME).put({ key: SEED_VERSION_KEY, value: CURRENT_SEED_VERSION } satisfies SeedVersionRecord);
+      await new Promise<void>((resolve, reject) => {
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error ?? new Error("內建提示詞升級失敗"));
+      });
+      database.close();
+      return migrated;
+    }
     const currentIds = new Set(current.map((item) => item.id));
     const missing = validated.filter((item) => !currentIds.has(item.id));
-    if (!missing.length) return current;
-    const database = await openDatabase();
+    if (!missing.length) {
+      database.close();
+      return current;
+    }
     const transaction = database.transaction(STORE_NAME, "readwrite");
     for (const item of missing) transaction.objectStore(STORE_NAME).put(item);
     await new Promise<void>((resolve, reject) => {

@@ -60,7 +60,13 @@ export function PromptLibraryApp() {
   useEffect(() => {
     const update = () => setOffline(!navigator.onLine);
     update(); window.addEventListener("online", update); window.addEventListener("offline", update);
-    if ("serviceWorker" in navigator) void navigator.serviceWorker.register("/sw.js");
+    if ("serviceWorker" in navigator) {
+      void navigator.serviceWorker.register("/sw.js").then(() => navigator.serviceWorker.ready).then((registration) => {
+        const urls = [window.location.href, ...performance.getEntriesByType("resource").map((entry) => entry.name)]
+          .filter((value) => new URL(value, window.location.origin).origin === window.location.origin);
+        registration.active?.postMessage({ type: "CACHE_URLS", urls });
+      });
+    }
     return () => { window.removeEventListener("online", update); window.removeEventListener("offline", update); };
   }, []);
   useEffect(() => {
